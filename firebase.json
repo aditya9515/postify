@@ -1,0 +1,96 @@
+{
+  "hosting": {
+    "public": "dist",
+    "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
+    "rewrites": [
+      {
+        "source": "/oauth/linkedin/start",
+        "function": {
+          "functionId": "linkedinOAuthStart",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/oauth/linkedin/callback",
+        "function": {
+          "functionId": "linkedinOAuthCallback",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/oauth/github/start",
+        "function": {
+          "functionId": "githubOAuthStart",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/oauth/github/callback",
+        "function": {
+          "functionId": "githubOAuthCallback",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/oauth/instagram/start",
+        "function": {
+          "functionId": "instagramOAuthStart",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/oauth/instagram/callback",
+        "function": {
+          "functionId": "instagramOAuthCallback",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "/codex/intake",
+        "function": {
+          "functionId": "codexIntakeWebhook",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "firestore": {
+    "rules": "firestore.rules",
+    "indexes": "firestore.indexes.json"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "default",
+      "ignore": ["node_modules", ".git", "firebase-debug.log", "firebase-debug.*.log"]
+    }
+  ],
+  "emulators": {
+    "auth": {
+      "port": 9099
+    },
+    "functions": {
+      "port": 5001
+    },
+    "firestore": {
+      "port": 8080
+    },
+    "hosting": {
+      "port": 5000
+    },
+    "storage": {
+      "port": 9199
+    },
+    "ui": {
+      "enabled": true,
+      "port": 4000
+    }
+  }
+}

@@ -1,0 +1,29 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+    function owns(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid}/draft-images/{allPaths=**} {
+      allow read: if owns(uid);
+      allow create, update: if owns(uid)
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|gif)');
+      allow delete: if owns(uid);
+    }
+
+    match /users/{uid}/instagram/{allPaths=**} {
+      allow read: if owns(uid);
+      allow create, update: if owns(uid)
+        && request.resource.size < 10 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|gif)');
+      allow delete: if owns(uid);
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,144 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  color-scheme: light;
+  font-family: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --background: oklch(0.985 0.005 92);
+  --foreground: oklch(0.17 0.018 84);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.17 0.018 84);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.17 0.018 84);
+  --primary: oklch(0.24 0.022 84);
+  --primary-foreground: oklch(0.985 0.005 92);
+  --secondary: oklch(0.91 0.022 86);
+  --secondary-foreground: oklch(0.2 0.018 84);
+  --muted: oklch(0.94 0.015 88);
+  --muted-foreground: oklch(0.48 0.018 84);
+  --accent: oklch(0.83 0.09 158);
+  --accent-foreground: oklch(0.16 0.018 84);
+  --destructive: oklch(0.59 0.2 28);
+  --border: oklch(0.86 0.015 86);
+  --input: oklch(0.86 0.015 86);
+  --ring: oklch(0.54 0.12 158);
+  --chart-1: oklch(0.71 0.14 159);
+  --chart-2: oklch(0.69 0.15 41);
+  --chart-3: oklch(0.64 0.16 250);
+  --chart-4: oklch(0.73 0.13 87);
+  --chart-5: oklch(0.62 0.14 14);
+  --radius: 0.5rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.16 0.016 84);
+  --foreground: oklch(0.96 0.006 92);
+  --card: oklch(0.2 0.016 84);
+  --card-foreground: oklch(0.96 0.006 92);
+  --popover: oklch(0.2 0.016 84);
+  --popover-foreground: oklch(0.96 0.006 92);
+  --primary: oklch(0.96 0.006 92);
+  --primary-foreground: oklch(0.16 0.016 84);
+  --secondary: oklch(0.28 0.016 84);
+  --secondary-foreground: oklch(0.96 0.006 92);
+  --muted: oklch(0.28 0.016 84);
+  --muted-foreground: oklch(0.73 0.014 84);
+  --accent: oklch(0.64 0.11 158);
+  --accent-foreground: oklch(0.98 0.006 92);
+  --destructive: oklch(0.7 0.18 24);
+  --border: oklch(1 0 0 / 12%);
+  --input: oklch(1 0 0 / 15%);
+  --ring: oklch(0.64 0.11 158);
+}
+
+@theme inline {
+  --font-sans: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Geist Variable", ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) * 0.75);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.25);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    min-width: 0;
+  }
+
+  html {
+    @apply w-full overflow-x-hidden scroll-smooth bg-background font-sans text-foreground;
+  }
+
+  body {
+    @apply m-0 w-full overflow-x-hidden bg-background text-foreground;
+  }
+
+  #root {
+    @apply min-h-screen w-full max-w-full overflow-x-clip;
+  }
+
+  img,
+  video,
+  canvas {
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+}
+
+@layer utilities {
+  .postify-grid {
+    background-image:
+      linear-gradient(to right, oklch(0.75 0.02 86 / 0.22) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(0.75 0.02 86 / 0.22) 1px, transparent 1px);
+    background-size: 42px 42px;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .overflow-anywhere {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}
