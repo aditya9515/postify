@@ -297,11 +297,12 @@ export function DashboardPage() {
   const instagram = connections.find((connection) => connection.provider === 'instagram')
   const cycleStart = activeCycle ? new Date(activeCycle.startAt).getTime() : 0
   const cycleEnd = activeCycle ? new Date(activeCycle.endAt).getTime() : 0
+  const [now] = useState(() => Date.now())
   const cycleProgress =
     activeCycle && cycleEnd > cycleStart
-      ? Math.min(100, Math.max(0, Math.round(((Date.now() - cycleStart) / (cycleEnd - cycleStart)) * 100)))
+      ? Math.min(100, Math.max(0, Math.round(((now - cycleStart) / (cycleEnd - cycleStart)) * 100)))
       : 0
-  const hoursRemaining = activeCycle ? Math.max(0, Math.ceil((cycleEnd - Date.now()) / (60 * 60 * 1000))) : 0
+  const hoursRemaining = activeCycle ? Math.max(0, Math.ceil((cycleEnd - now) / (60 * 60 * 1000))) : 0
   const sourceSummaries: Array<{ source: WorkItem['source']; label: string; icon: typeof Bot; detail: string }> = [
     { source: 'codex', label: 'Codex', icon: Bot, detail: 'Signed finished-work summaries' },
     { source: 'github', label: 'GitHub', icon: GitPullRequest, detail: 'Repository proof and activity' },
@@ -855,7 +856,7 @@ export function CyclesPage() {
   const [creatingCycle, setCreatingCycle] = useState(false)
   const [createdCycleMessage, setCreatedCycleMessage] = useState<string>()
   const createCycleInFlightRef = useRef(false)
-  const now = Date.now()
+  const [now] = useState(() => Date.now())
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone
   const minimumCustomEnd = toDateTimeLocalValue(new Date(now + 60 * 1000))
   const customEndDate = parseLocalDateTime(customEnd)

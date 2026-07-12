@@ -898,6 +898,7 @@ export function PostifyProvider({ children }: { children: ReactNode }) {
       cycles,
       draftSet,
       loading,
+      isDemoMode,
       publishJobs,
       realMode,
       selectedWorkItems,

@@ -20,7 +20,6 @@ export function LoginPage() {
       return
     }
 
-    setRedirecting(true)
     const timer = window.setTimeout(() => navigate('/app', { replace: true }), 250)
     return () => window.clearTimeout(timer)
   }, [navigate, user])
