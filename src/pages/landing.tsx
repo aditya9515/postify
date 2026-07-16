@@ -17,6 +17,8 @@ const steps = [
   'Pick the strongest work, edit Gemini drafts, and approve posting.',
 ]
 
+const demoVideoSrc = '/demo/postify-explanation.mp4'
+
 export function LandingPage() {
   return (
     <main className="min-h-screen overflow-hidden bg-background text-foreground">
@@ -76,6 +78,23 @@ export function LandingPage() {
                 <p className="text-sm text-white/75">Codex summary, GitHub proof, Gemini drafts, final approval.</p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="border-b bg-background">
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-16 sm:px-8 lg:grid-cols-[minmax(0,0.65fr)_minmax(0,1.35fr)] lg:items-center">
+          <div className="max-w-xl">
+            <Badge variant="outline" className="rounded-md">Product demo</Badge>
+            <h2 className="mt-4 text-4xl font-semibold leading-tight">Watch the Postify workflow from cycle to draft.</h2>
+            <p className="mt-4 leading-7 text-muted-foreground">
+              This walkthrough shows how Postify collects finished work, ranks highlights, and turns them into approval-ready social drafts.
+            </p>
+          </div>
+          <div className="overflow-hidden rounded-lg border bg-black shadow-sm">
+            <video className="aspect-video w-full bg-black" controls preload="metadata" playsInline aria-label="Postify product demo video">
+              <source src={demoVideoSrc} type="video/mp4" />
+            </video>
           </div>
         </div>
       </section>

@@ -12,6 +12,12 @@ Postify is a Vite + React + Tailwind web app for cycle-based social posting. It 
 - Cloud Functions for cycle creation, suggestions, draft generation, OAuth start/callbacks, Codex webhook intake, publish jobs, retries, disconnects, scheduled cycle checks, token refresh placeholder, GitHub sync placeholder, and OAuth cleanup.
 - Basic security defaults: user-owned Firestore rules, server-only token storage paths, OAuth state docs, HMAC webhook verification, AES-GCM token encryption helper, audit logs, and final posting consent.
 
+## Demo Video
+
+The public landing page embeds the Postify walkthrough video from `public/demo/postify-explanation.mp4`, served in production at `https://postify.adityakosuru.online/demo/postify-explanation.mp4`.
+
+The MP4 is tracked with Git LFS because it is a large demo asset.
+
 ## Local Development
 
 ```bash
