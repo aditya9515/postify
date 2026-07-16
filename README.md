@@ -14,9 +14,9 @@ Postify is a Vite + React + Tailwind web app for cycle-based social posting. It 
 
 ## Demo Video
 
-<video src="public/demo/postify-explanation.mp4" controls width="100%" title="Postify product demo"></video>
+[Watch the live Postify demo](https://postify.adityakosuru.online/demo/postify-explanation.mp4)
 
-The public landing page embeds the same walkthrough video at `/demo/postify-explanation.mp4`. The MP4 is tracked with Git LFS because it is a large demo asset.
+The public landing page embeds the walkthrough video at `/demo/postify-explanation.mp4`. GitHub strips inline `<video>` tags from repository READMEs, so true GitHub inline playback requires uploading a compressed video to a GitHub issue or pull request comment and using the generated `github.com/user-attachments/assets/...` URL. The full demo MP4 is tracked with Git LFS because it is a large asset.
 
 ## Local Development
 
