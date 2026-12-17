@@ -1,5 +1,11 @@
 # Postify
 
+## Verify a local change
+
+Follow [local development](#local-development) first. From the repository root, run `npm run test` and `npm run build`. To check the backend separately, install its dependencies with `npm ci --prefix functions` and run `npm run --prefix functions build`.
+
+Use synthetic activity for a walkthrough. Check the evidence links in the generated draft and stop before approving a publish job. See [verification](#verification) for the project commands.
+
 Postify is a Vite + React + Tailwind web app for cycle-based social posting. It collects work highlights from Codex webhook imports, optional GitHub activity, and manual entries; ranks them; generates LinkedIn draft variants; lets the user edit and approve; then creates server-side publish jobs for LinkedIn.
 
 ## What Is Implemented
